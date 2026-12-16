@@ -102,22 +102,13 @@ export const PRODUCTOS = [
     variantes: ["Sol dorado", "Eslabones dorado", "Cierre OT plateado", "Nudo plateado"],
   },
   {
-    id: "aros-magnolia",
-    grupos: ["blanco"],
-    categoria: "aros",
-    nombre: "Aros Flor Malva negra",
-    detalle: "Macizos con perla",
-    material: "Acero blanco",
-    precio: 9500,
-    fotos: ["aros-magnolia-2"],
-  },
-  {
     id: "aros-oval",
     grupos: ["blanco"],
     categoria: "aros",
     nombre: "Aros Oval colgantes",
     material: "Acero blanco",
     precio: 7800,
+    precioAnterior: 9000,
     fotos: ["aros-oval"],
   },
   {
@@ -128,6 +119,7 @@ export const PRODUCTOS = [
     detalle: "Texturizadas",
     material: "Acero blanco",
     precio: 6250,
+    precioAnterior: 7200,
     fotos: ["argollas-multicapa"],
   },
   {
@@ -200,6 +192,7 @@ export const PRODUCTOS = [
     nombre: "Cadena Gold doble bolitas",
     material: "Acero dorado",
     precio: 7200,
+    precioAnterior: 8300,
     fotos: ["cadena-gold-doble-bolitas"],
   },
   {
@@ -406,6 +399,7 @@ export const PRODUCTOS = [
     detalle: "Colgantes",
     material: "Acero blanco",
     precio: 8600,
+    precioAnterior: 9900,
     fotos: ["aros-sol-plateado-1", "aros-sol-plateado-2"],
     destacado: true,
   },
@@ -418,6 +412,7 @@ export const PRODUCTOS = [
     detalle: "Macizos con perla",
     material: "Acero dorado",
     precio: 9500,
+    precioAnterior: 10900,
     fotos: ["flor-malva-negra-1", "flor-malva-negra-2"],
   },
   {
@@ -438,6 +433,7 @@ export const PRODUCTOS = [
     detalle: "Regulable",
     material: "Acero dorado",
     precio: 9200,
+    precioAnterior: 10600,
     fotos: ["anillo-infinito-gold-1", "anillo-infinito-gold-2"],
   },
   {
