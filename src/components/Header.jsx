@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo";
+import BannerFiestas from "./BannerFiestas";
 import { GRUPOS } from "../data/productos";
 
 export default function Header() {
@@ -18,37 +19,55 @@ export default function Header() {
   }, [abierto]);
 
   return (
-    <header className="header">
-      <button
-        type="button"
-        className={`hamburguesa ${abierto ? "abierta" : ""}`}
-        aria-expanded={abierto}
-        aria-controls="menu"
-        aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-        onClick={() => setAbierto(!abierto)}
-      >
-        <span /><span /><span />
-      </button>
+    <div className="cabecera">
+      <BannerFiestas />
+      <header className="header">
+        <button
+          type="button"
+          className={`hamburguesa ${abierto ? "abierta" : ""}`}
+          aria-expanded={abierto}
+          aria-controls="menu"
+          aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+          onClick={() => setAbierto(!abierto)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
 
-      <nav id="menu" className={`menu ${abierto ? "abierto" : ""}`} aria-label="Secciones">
-        <NavLink to="/" end className="menu-inicio">Inicio</NavLink>
-        <NavLink to="/catalogo/acero-blanco" className={() => (pathname.startsWith("/catalogo") ? "active" : "")}>
-          Catálogo
-        </NavLink>
-        <ul className="submenu">
-          {GRUPOS.map((g) => (
-            <li key={g.id}>
-              <NavLink to={`/catalogo/${g.slug}`}>{g.nombre}</NavLink>
-            </li>
-          ))}
-        </ul>
-        <NavLink to="/informacion">Información</NavLink>
-        <NavLink to="/sobre-eclipssa">Sobre Eclipssa</NavLink>
-      </nav>
+        <nav
+          id="menu"
+          className={`menu ${abierto ? "abierto" : ""}`}
+          aria-label="Secciones"
+        >
+          <NavLink to="/" end className="menu-inicio">
+            Inicio
+          </NavLink>
+          <NavLink
+            to="/catalogo/acero-blanco"
+            className={() => (pathname.startsWith("/catalogo") ? "active" : "")}
+          >
+            Catálogo
+          </NavLink>
+          <ul className="submenu">
+            {GRUPOS.map((g) => (
+              <li key={g.id}>
+                <NavLink to={`/catalogo/${g.slug}`}>{g.nombre}</NavLink>
+              </li>
+            ))}
+          </ul>
+          <NavLink to="/informacion">Información</NavLink>
+          <NavLink to="/sobre-eclipssa">Sobre Eclipssa</NavLink>
+        </nav>
 
-      <Link to="/" className="header-logo" aria-label="Eclipssa, ir al inicio">
-        <Logo compacto />
-      </Link>
-    </header>
+        <Link
+          to="/"
+          className="header-logo"
+          aria-label="Eclipssa, ir al inicio"
+        >
+          <Logo compacto />
+        </Link>
+      </header>
+    </div>
   );
 }

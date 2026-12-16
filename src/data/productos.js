@@ -14,6 +14,7 @@
    lanzamiento: true muestra "Precio de lanzamiento" (opcional)
    fotos:       nombres de las fotos en /public/img, sin "-480.webp"
    variantes:   opciones para elegir antes de consultar (opcional)
+   agotadas:    variantes que se muestran bloqueadas, sin poder elegirlas (opcional)
    destacado:   true para que aparezca en "Los más elegidos"
                 (o un número 1, 2, 3… para que aparezca primero, en ese orden)
    ============================================================ */
@@ -63,7 +64,7 @@ export const COLECCIONES_BANNER = [
     id: "romantica",
     slug: "romantica",
     texto: "Corazones, moños y cerezas para enamorarse",
-    foto: "aros-cherry-luxury-1",
+    foto: "collar-relicario-1",
   },
 ];
 
@@ -151,6 +152,7 @@ export const PRODUCTOS = [
     precio: 6800,
     fotos: ["anillos-strass-1", "anillos-strass-2"],
     variantes: ["Corazones", "Solitario"],
+    agotadas: ["Solitario"],
   },
   {
     id: "brazaletes-carey",
@@ -192,7 +194,7 @@ export const PRODUCTOS = [
     nombre: "Cadena Gold doble bolitas",
     material: "Acero dorado",
     precio: 7200,
-    precioAnterior: 8300,
+    precioAnterior: 9300,
     fotos: ["cadena-gold-doble-bolitas"],
   },
   {
@@ -399,7 +401,7 @@ export const PRODUCTOS = [
     detalle: "Colgantes",
     material: "Acero blanco",
     precio: 8600,
-    precioAnterior: 9900,
+    precioAnterior: 10100,
     fotos: ["aros-sol-plateado-1", "aros-sol-plateado-2"],
     destacado: true,
   },
@@ -464,7 +466,7 @@ export const PRODUCTOS = [
     detalle: "Eslabones con dije de perla",
     material: "Acero blanco",
     precio: 16100,
-    precioAnterior: 18500,
+    precioAnterior: 19200,
     fotos: ["collar-aura", "collar-aura-demo"],
     destacado: 1,
   },
@@ -475,7 +477,7 @@ export const PRODUCTOS = [
     nombre: "Anillo Asimétrico Black",
     material: "Acero blanco",
     precio: 10400,
-    precioAnterior: 10800,
+    precioAnterior: 11100,
     lanzamiento: true,
     fotos: ["anillo-asimetrico-black"],
     destacado: 3,
@@ -487,7 +489,7 @@ export const PRODUCTOS = [
     nombre: "Anillo Infinity",
     material: "Acero dorado",
     precio: 10400,
-    precioAnterior: 10800,
+    precioAnterior: 11100,
     lanzamiento: true,
     fotos: ["anillo-infinity"],
     destacado: 4,
@@ -502,7 +504,7 @@ export const PRODUCTOS = [
     material: "Bijou",
     bijou: true,
     precio: 14600,
-    precioAnterior: 16800,
+    precioAnterior: 16900,
     fotos: ["collar-relicario-1", "collar-relicario-2"],
     destacado: 2,
   },
@@ -529,7 +531,7 @@ export const PRODUCTOS = [
     bijou: true,
     precio: 10200,
     precioAnterior: 11700,
-    fotos: ["aros-cherry-luxury-1", "aros-cherry-luxury-2"],
+    fotos: ["aros-cherry-luxury-1"],
   },
   {
     id: "aros-cherry-glam",
@@ -541,16 +543,6 @@ export const PRODUCTOS = [
     bijou: true,
     precio: 6100,
     fotos: ["aros-cherry-glam"],
-  },
-  {
-    id: "aros-petalos",
-    grupos: ["bijou"],
-    categoria: "aros",
-    nombre: "Aros Pétalos",
-    material: "Bijou",
-    bijou: true,
-    precio: 6100,
-    fotos: ["aros-petalos"],
   },
   {
     id: "aros-chunky-gold",
@@ -612,7 +604,7 @@ export const ADICIONALES = [
     nombre: "Estuches de gamuza",
     detalle: "Con paño para limpiar tus joyas",
     material: "",
-    precio: 1500,
+    precio: 1900,
     fotos: ["estuches-gamuza"],
   },
   {
@@ -620,7 +612,7 @@ export const ADICIONALES = [
     nombre: "Alhajeros pintados a mano",
     detalle: "Distintos diseños",
     material: "",
-    precio: 5500,
+    precio: 6400,
     fotos: ["alhajeros"],
   },
 ];

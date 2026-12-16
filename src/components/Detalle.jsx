@@ -12,7 +12,7 @@ export default function Detalle({ producto: p, onCerrar }) {
   useEffect(() => {
     const d = dialogo.current;
     if (p && !d.open) {
-      setVariante(p.variantes?.[0] ?? null);
+      setVariante(p.variantes?.find((v) => !p.agotadas?.includes(v)) ?? null);
       setFotoActual(0);
       d.showModal();
       d.querySelector(".galeria")?.scrollTo({ left: 0 });
@@ -27,6 +27,14 @@ export default function Detalle({ producto: p, onCerrar }) {
   const alCerrar = () => {
     document.documentElement.classList.remove("sin-scroll");
     onCerrar();
+  };
+
+  const irAFoto = (i) => {
+    const g = dialogo.current.querySelector(".galeria");
+    const total = p.fotos.length;
+    const destino = (i + total) % total;
+    g.scrollTo({ left: g.clientWidth * destino, behavior: "smooth" });
+    setFotoActual(destino);
   };
 
   const alDeslizar = (e) => {
@@ -59,11 +67,22 @@ export default function Detalle({ producto: p, onCerrar }) {
               ))}
             </div>
             {p.fotos.length > 1 && (
-              <div className="puntos" aria-hidden="true">
-                {p.fotos.map((f, i) => (
-                  <span key={f} className={i === fotoActual ? "activo" : ""} />
-                ))}
-              </div>
+              <>
+                <button type="button" className="galeria-flecha anterior" onClick={() => irAFoto(fotoActual - 1)} aria-label="Foto anterior">‹</button>
+                <button type="button" className="galeria-flecha siguiente" onClick={() => irAFoto(fotoActual + 1)} aria-label="Foto siguiente">›</button>
+                <div className="puntos">
+                  {p.fotos.map((f, i) => (
+                    <button
+                      key={f}
+                      type="button"
+                      className={i === fotoActual ? "activo" : ""}
+                      aria-label={`Ver foto ${i + 1}`}
+                      aria-current={i === fotoActual}
+                      onClick={() => irAFoto(i)}
+                    />
+                  ))}
+                </div>
+              </>
             )}
           </div>
 
@@ -82,18 +101,22 @@ export default function Detalle({ producto: p, onCerrar }) {
             {p.variantes && (
               <fieldset className="variantes">
                 <legend>Elegí la opción</legend>
-                {p.variantes.map((v) => (
-                  <label key={v} className="variante">
-                    <input
-                      type="radio"
-                      name="variante"
-                      value={v}
-                      checked={variante === v}
-                      onChange={() => setVariante(v)}
-                    />
-                    <span>{v}</span>
-                  </label>
-                ))}
+                {p.variantes.map((v) => {
+                  const agotada = p.agotadas?.includes(v);
+                  return (
+                    <label key={v} className={`variante ${agotada ? "agotada" : ""}`}>
+                      <input
+                        type="radio"
+                        name="variante"
+                        value={v}
+                        checked={variante === v}
+                        disabled={agotada}
+                        onChange={() => setVariante(v)}
+                      />
+                      <span>{v}{agotada && <small> · Sin stock</small>}</span>
+                    </label>
+                  );
+                })}
               </fieldset>
             )}
 

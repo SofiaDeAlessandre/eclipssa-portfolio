@@ -18,10 +18,9 @@ export default function Logo({ compacto = false, className = "" }) {
     );
   }
   return (
-    <span className={`logo logo-completo ${className}`} aria-label="Eclipssa accesorios">
+    <span className={`logo logo-completo ${className}`} aria-label="Eclipssa">
       <Luna className="logo-luna" />
       <span className="logo-nombre">ECLIPSSA</span>
-      <span className="logo-bajada">ACCESORIOS</span>
     </span>
   );
 }

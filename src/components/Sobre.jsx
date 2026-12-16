@@ -24,10 +24,10 @@ export default function Sobre() {
         </div>
         <img
           className="sobre-foto"
-          src={foto("sobre-collar-aura", 960)}
-          srcSet={srcSet("sobre-collar-aura")}
+          src={foto("collar-sol-naranja", 960)}
+          srcSet={srcSet("collar-sol-naranja")}
           sizes="(min-width: 900px) 420px, 100vw"
-          alt="Collar Aura de acero blanco sobre encaje"
+          alt="Collar Sol Naranja de acero blanco"
           loading="lazy"
         />
       </div>

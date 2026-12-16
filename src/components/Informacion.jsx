@@ -18,7 +18,7 @@ export default function Informacion() {
         <div className="info-bloques">
           <div>
             <h3>Entregas</h3>
-            <p>Hacemos envíos y tenemos punto de encuentro en Berazategui.</p>
+            <p>Hacemos envíos a toda Argentina por Andreani y tenemos punto de encuentro en Berazategui.</p>
           </div>
           <div>
             <h3>Medios de pago</h3>

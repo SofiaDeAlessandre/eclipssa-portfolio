@@ -5,6 +5,11 @@ import Destello from "./Destello";
 import { PORTADA, PRODUCTOS } from "../data/productos";
 import { foto, srcSet } from "../utils/catalogo";
 
+// Temporada de fiestas: true muestra los destellos verdes y rojos y oculta los lilas del logo.
+// Cuando terminen las fiestas, cambiá a false y vuelven los originales.
+const MODO_FIESTAS = true;
+const DESTELLOS_FIESTAS = 14;
+
 const slides = PORTADA.map((s) => ({ ...s, p: PRODUCTOS.find((p) => p.id === s.producto) }));
 
 export default function Hero({ onAbrir }) {
@@ -31,9 +36,21 @@ export default function Hero({ onAbrir }) {
 
   return (
     <section className="hero" id="inicio">
-      <Destello className="d-hero-1" />
-      <Destello className="d-hero-2" />
-      <Destello className="d-hero-3" />
+      {MODO_FIESTAS ? (
+        // Destellos de fiestas: se alternan verde eucalipto y rojo navideño
+        Array.from({ length: DESTELLOS_FIESTAS }, (_, i) => (
+          <Destello
+            key={i}
+            className={`d-fiesta ${i % 2 ? "d-fiesta-bordo" : "d-fiesta-verde"} d-fiesta-${i + 1}`}
+          />
+        ))
+      ) : (
+        <>
+          <Destello className="d-hero-1" />
+          <Destello className="d-hero-2" />
+          <Destello className="d-hero-3" />
+        </>
+      )}
 
       <div className="hero-texto">
         <h1 className="hero-logo"><Logo /></h1>

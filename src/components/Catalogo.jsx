@@ -58,7 +58,7 @@ export default function Catalogo({ grupo, onAbrir }) {
           <h2 className="categoria-titulo">Un detalle inolvidable</h2>
           <p className="adicionales-texto">
             Regalá tus accesorios y creá un momento memorable. Podés sumar alhajeros y estuches de
-            gamuza para que tus joyas estén siempre organizadas y cuidadas.
+            gamuza para que las joyas estén siempre organizadas y cuidadas.
           </p>
           <ul className="grilla">
             {ADICIONALES.map((p) => <Tarjeta key={p.id} p={p} onAbrir={onAbrir} />)}

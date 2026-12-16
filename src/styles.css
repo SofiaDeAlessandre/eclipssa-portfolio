@@ -16,11 +16,14 @@
   --margen: 1.25rem;
   --ancho: 1200px;
   --alto-header: 3.75rem;
+  --alto-banner: 2.25rem;
+  --eucalipto: #4f7a63;      /* fiestas */
+  --bordo: #b01e2e;          /* fiestas */
 }
 
 /* ===== Base (celular) ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--alto-header) + .75rem); -webkit-text-size-adjust: 100%; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: calc(var(--alto-banner) + var(--alto-header) + .75rem); -webkit-text-size-adjust: 100%; }
 html.sin-scroll { overflow: hidden; }
 body {
   font-family: var(--texto);
@@ -34,6 +37,7 @@ body {
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
+a, button, label { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--ciruela); outline-offset: 3px; }
 h1, h2, h3 { font-weight: 500; line-height: 1.15; }
 h2 {
@@ -81,8 +85,9 @@ p { margin-inline: auto; }
 .d-pie { width: .7rem; height: .7rem; top: 1.75rem; right: 18%; }
 
 /* ===== Header + menú hamburguesa ===== */
+.cabecera { position: sticky; top: 0; z-index: 40; }
 .header {
-  position: sticky; top: 0; z-index: 40;
+  position: relative;
   height: var(--alto-header);
   display: flex; justify-content: space-between; align-items: center;
   padding: 0 var(--margen);
@@ -117,7 +122,7 @@ p { margin-inline: auto; }
 .hamburguesa.abierta span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
 .menu {
-  position: fixed; inset: var(--alto-header) 0 0 0;
+  position: fixed; inset: calc(var(--alto-banner) + var(--alto-header)) 0 0 0;
   background: var(--rosado);
   display: flex; flex-direction: column; align-items: center; gap: .3rem;
   padding: 2.5rem var(--margen);
@@ -140,7 +145,7 @@ p { margin-inline: auto; }
 .menu > a.active { color: var(--magenta); }
 
 /* ===== Hero ===== */
-.hero { position: relative; padding: 1.75rem var(--margen) 3rem; display: grid; gap: 2rem; justify-items: center; }
+.hero { position: relative; padding: 1.75rem var(--margen) 4.25rem; display: grid; gap: 2rem; justify-items: center; }
 .hero-texto { display: grid; justify-items: center; }
 
 .hero-lema {
@@ -260,7 +265,7 @@ p { margin-inline: auto; }
 .adicionales .grilla { --cols: 2; max-width: 34rem; margin: 0 auto; }
 
 /* ===== Información ===== */
-.informacion { position: relative; background: var(--blanco); border-block: 1px solid var(--linea); overflow: hidden; }
+.informacion { position: relative; background: var(--blanco); border-top: 1px solid var(--linea); overflow: hidden; }
 .informacion-interior { padding: 3.5rem var(--margen); max-width: 46rem; margin: 0 auto; display: grid; justify-items: center; gap: 1.1rem; }
 .informacion p { color: var(--tinta-suave); max-width: 44ch; }
 .info-bloques { display: grid; gap: 1.25rem; margin: .75rem 0; width: 100%; }
@@ -297,6 +302,14 @@ p { margin-inline: auto; }
   border-top: 1px solid var(--linea);
 }
 .footer-logo { text-decoration: none; margin-bottom: .5rem; }
+.subir {
+  width: 2.6rem; height: 2.6rem; margin-bottom: .6rem;
+  display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--malva);
+  background: transparent; color: var(--ciruela);
+}
+.subir svg { width: 1.2rem; height: 1.2rem; }
+.subir:hover { background: var(--ciruela); border-color: var(--ciruela); color: var(--blanco); }
 .logo-pie .logo-nombre { font-size: 1.7rem; }
 .logo-pie .logo-luna { width: 1.7rem; height: 1.7rem; }
 .pie-lema { font-family: var(--titulos); font-style: italic; font-size: 1.15rem; color: var(--ciruela); }
@@ -331,13 +344,28 @@ p { margin-inline: auto; }
   width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0;
   background: rgba(255, 252, 253, .92); font-size: 1.5rem; line-height: 1;
 }
-.detalle-fotos { position: relative; }
-.galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.detalle-fotos { position: relative; min-width: 0; }
+.galeria { min-width: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .galeria::-webkit-scrollbar { display: none; }
 .galeria img { flex: 0 0 100%; width: 100%; aspect-ratio: 1; object-fit: cover; scroll-snap-align: start; }
 .puntos { position: absolute; bottom: .7rem; left: 0; right: 0; display: flex; justify-content: center; gap: .4rem; }
-.puntos span { width: .45rem; height: .45rem; border-radius: 50%; background: rgba(255, 252, 253, .7); }
-.puntos span.activo { background: var(--ciruela); }
+.puntos { gap: 0; }
+.puntos button { width: 1.5rem; height: 1.5rem; border: 0; padding: 0; background: none; position: relative; }
+.puntos button::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: .5rem; height: .5rem; border-radius: 50%;
+  background: rgba(255, 252, 253, .8); box-shadow: 0 0 3px rgba(63, 38, 51, .35);
+}
+.puntos button.activo::after { background: var(--ciruela); }
+.galeria-flecha {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 0;
+  background: rgba(255, 252, 253, .85); color: var(--ciruela);
+  font-size: 1.5rem; line-height: 1; display: grid; place-items: center;
+}
+.galeria-flecha:hover { background: var(--blanco); }
+.galeria-flecha.anterior { left: .6rem; }
+.galeria-flecha.siguiente { right: .6rem; }
 
 .detalle-info { padding: 1.4rem var(--margen) 1.5rem; display: grid; gap: .3rem; justify-items: center; }
 .detalle-coleccion { color: var(--ciruela); font-size: .8rem; font-weight: 600; }
@@ -353,6 +381,8 @@ p { margin-inline: auto; }
   border-radius: 999px; border: 1px solid var(--malva); cursor: pointer; font-size: .85rem;
 }
 .variante input:checked + span { background: var(--ciruela); border-color: var(--ciruela); color: var(--blanco); }
+.variante.agotada span { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+.variante.agotada small { font-size: .75em; text-decoration: none; }
 .variante input:focus-visible + span { outline: 2px solid var(--ciruela); outline-offset: 2px; }
 
 .boton-wa {
@@ -390,14 +420,13 @@ p { margin-inline: auto; }
   }
   .menu > a { font-family: var(--texto); font-size: .88rem; font-weight: 500; color: var(--tinta); padding: .5rem 0; border-bottom: 1px solid transparent; }
   .menu > a.active { color: var(--magenta); border-bottom-color: var(--malva); }
-  .menu-inicio { display: none; }
   .menu > a:hover { color: var(--ciruela); }
   .submenu { display: none; }
 
   .hero {
     max-width: var(--ancho); margin: 0 auto;
     grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem;
-    padding-block: 3.5rem 4.5rem;
+    padding-block: 3.5rem 5.5rem;
   }
   .logo-completo .logo-nombre { font-size: 3.3rem; }
   .logo-completo .logo-luna { width: 2.4rem; height: 2.4rem; }
@@ -465,7 +494,58 @@ p { margin-inline: auto; }
   .coleccion-tarjeta img { aspect-ratio: 1; }
 }
 
+/* ===== Banner de fiestas (arriba del header) ===== */
+.banner-fiestas {
+  height: var(--alto-banner); overflow: hidden;
+  background: var(--ciruela); color: var(--rosado);
+  display: flex; align-items: center;
+  font-family: var(--titulos); font-style: italic;
+  font-size: 1.05rem; font-weight: 500; letter-spacing: .02em;
+}
+.banner-pista { display: flex; width: max-content; animation: banner-correr 38s linear infinite; }
+.banner-tira { display: flex; flex-shrink: 0; }
+.banner-frase { white-space: nowrap; display: inline-flex; align-items: center; }
+.banner-sep { margin: 0 1.6rem; font-size: .65rem; font-style: normal; color: var(--malva); }
+@keyframes banner-correr { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== Destellos de fiestas (inicio) ===== */
+.d-fiesta { animation-name: titilar-fiesta; animation-duration: 6s; }
+@keyframes titilar-fiesta { 0%, 100% { opacity: .4; } 50% { opacity: .95; } }
+.d-fiesta-verde { fill: var(--eucalipto); }
+.d-fiesta-bordo { fill: var(--bordo); }
+.d-fiesta-1 { width: 1.1rem; height: 1.1rem; top: 2.4rem; left: 16%; animation-delay: .6s; }
+.d-fiesta-2 { width: .9rem; height: .9rem; top: 5rem; right: 8%; animation-delay: 2.4s; }
+.d-fiesta-3 { width: .75rem; height: .75rem; top: 10.5rem; right: 15%; animation-delay: 3.8s; }
+.d-fiesta-4 { width: 1rem; height: 1rem; bottom: 5.5rem; left: 5%; animation-delay: 1.4s; }
+.d-fiesta-5 { width: .7rem; height: .7rem; bottom: 9rem; right: 5%; animation-delay: 4.6s; }
+.d-fiesta-6 { width: .85rem; height: .85rem; top: 1.2rem; left: 40%; animation-delay: 3.2s; }
+.d-fiesta-7 { width: .8rem; height: .8rem; top: 7.5rem; left: 8%; animation-delay: 5.2s; }
+.d-fiesta-8 { width: .95rem; height: .95rem; bottom: 2.5rem; right: 12%; animation-delay: .2s; }
+.d-fiesta-9 { width: .65rem; height: .65rem; bottom: 14rem; left: 3%; animation-delay: 2.9s; }
+.d-fiesta-10 { width: .9rem; height: .9rem; top: 13rem; left: 12%; animation-delay: 4s; }
+.d-fiesta-11 { width: .7rem; height: .7rem; top: 3.6rem; right: 26%; animation-delay: 1s; }
+.d-fiesta-12 { width: 1rem; height: 1rem; bottom: 12rem; right: 3%; animation-delay: 3.5s; }
+.d-fiesta-13 { width: .75rem; height: .75rem; bottom: 1.2rem; left: 30%; animation-delay: 5.6s; }
+.d-fiesta-14 { width: .6rem; height: .6rem; top: 8.5rem; right: 4%; animation-delay: 2s; }
+@media (min-width: 960px) {
+  .d-fiesta-1 { width: 1.35rem; height: 1.35rem; top: 3rem; left: 12%; }
+  .d-fiesta-2 { width: 1.05rem; height: 1.05rem; top: 4.5rem; right: auto; left: 46%; }
+  .d-fiesta-3 { width: .9rem; height: .9rem; top: auto; bottom: 7rem; right: auto; left: 44%; }
+  .d-fiesta-4 { width: 1.2rem; height: 1.2rem; bottom: 3rem; left: 22%; }
+  .d-fiesta-5 { width: .85rem; height: .85rem; top: 2.5rem; bottom: auto; right: 4%; }
+  .d-fiesta-6 { width: 1.15rem; height: 1.15rem; top: 1.5rem; left: 32%; }
+  .d-fiesta-7 { width: 1rem; height: 1rem; top: 45%; left: 4%; }
+  .d-fiesta-8 { width: 1.2rem; height: 1.2rem; bottom: 2rem; right: 8%; }
+  .d-fiesta-9 { width: .8rem; height: .8rem; bottom: auto; top: 55%; left: 48%; }
+  .d-fiesta-10 { width: 1.1rem; height: 1.1rem; top: 30%; left: 38%; }
+  .d-fiesta-11 { width: .9rem; height: .9rem; top: 2rem; right: 18%; }
+  .d-fiesta-12 { width: 1.15rem; height: 1.15rem; bottom: 30%; right: 2.5%; }
+  .d-fiesta-13 { width: .95rem; height: .95rem; bottom: 1.5rem; left: 40%; }
+  .d-fiesta-14 { width: .75rem; height: .75rem; top: 70%; left: 14%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .banner-pista { animation: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
