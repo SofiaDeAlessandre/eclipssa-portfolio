@@ -1,9 +1,10 @@
 import { NavLink } from "react-router-dom";
 import { PRODUCTOS, GRUPOS, CATEGORIAS, ADICIONALES, COLECCIONES } from "../data/productos";
-import { foto, srcSet, precioTexto } from "../utils/catalogo";
+import { foto, srcSet } from "../utils/catalogo";
 import Destello from "./Destello";
+import Precio from "./Precio";
 
-function Tarjeta({ p, onAbrir }) {
+export function Tarjeta({ p, onAbrir }) {
   return (
     <li>
       <button type="button" className="tarjeta" onClick={() => onAbrir(p)}>
@@ -19,7 +20,7 @@ function Tarjeta({ p, onAbrir }) {
         </div>
         <span className="tarjeta-nombre">{p.nombre}</span>
         {p.detalle && <span className="tarjeta-material">{p.detalle}</span>}
-        <span className="tarjeta-precio">{precioTexto(p.precio)}</span>
+        <Precio p={p} className="tarjeta-precio" />
       </button>
     </li>
   );

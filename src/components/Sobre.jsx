@@ -1,5 +1,5 @@
 import Destello from "./Destello";
-import { foto } from "../utils/catalogo";
+import { foto, srcSet } from "../utils/catalogo";
 
 export default function Sobre() {
   return (
@@ -24,8 +24,10 @@ export default function Sobre() {
         </div>
         <img
           className="sobre-foto"
-          src={foto("anillo-sol-dorado-2")}
-          alt="Anillo Sol Dorado regulable sobre encaje"
+          src={foto("sobre-collar-aura", 960)}
+          srcSet={srcSet("sobre-collar-aura")}
+          sizes="(min-width: 900px) 420px, 100vw"
+          alt="Collar Aura de acero blanco sobre encaje"
           loading="lazy"
         />
       </div>

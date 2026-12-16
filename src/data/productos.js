@@ -5,14 +5,17 @@
    nombre:      cómo se ve en el sitio
    grupos:      ["blanco"], ["dorado"], ["bijou"] o varios: ["blanco", "dorado"]
    categoria:   "aros" | "cadenas" | "collares" | "pulseras" | "anillos" | "sets"
-   coleccion:   "celestial" o null
+   coleccion:   "celestial", "romantica" o null
    detalle:     línea corta debajo del nombre (opcional)
    material:    lo que aparece como material
    bijou:       true si es fantasía (muestra la etiqueta "Bijou")
    precio:      número sin puntos (10550) o null para "Consultar precio"
+   precioAnterior: precio tachado arriba del precio (opcional)
+   lanzamiento: true muestra "Precio de lanzamiento" (opcional)
    fotos:       nombres de las fotos en /public/img, sin "-480.webp"
    variantes:   opciones para elegir antes de consultar (opcional)
-   destacado:   true para que aparezca en el carrusel
+   destacado:   true para que aparezca en "Los más elegidos"
+                (o un número 1, 2, 3… para que aparezca primero, en ese orden)
    ============================================================ */
 
 export const WHATSAPP = "5491135731178";
@@ -37,15 +40,32 @@ export const CATEGORIAS = [
 
 // Fotos del carrusel principal (portada)
 export const PORTADA = [
+  { foto: "collar-aura-demo", producto: "collar-aura" },
   { foto: "collar-sol-naranja", producto: "collar-sol-naranja" },
-  { foto: "anillos-regulables-1", producto: "anillos-regulables" },
+  { foto: "collar-relicario-1", producto: "collar-relicario" },
   { foto: "medalla-atenas-1", producto: "medalla-atenas" },
-  { foto: "aros-magnolia-1", producto: "aros-magnolia" },
 ];
 
 export const COLECCIONES = {
   celestial: "Colección Celestial",
+  romantica: "Colección Romántica",
 };
+
+// Banner "Conocé nuestras colecciones" del inicio (y página de cada colección)
+export const COLECCIONES_BANNER = [
+  {
+    id: "celestial",
+    slug: "celestial",
+    texto: "Soles, lunas y estrellas para brillar",
+    foto: "collar-sol-plateado",
+  },
+  {
+    id: "romantica",
+    slug: "romantica",
+    texto: "Corazones, moños y cerezas para enamorarse",
+    foto: "aros-cherry-luxury-1",
+  },
+];
 
 export const PRODUCTOS = [
   {
@@ -57,6 +77,7 @@ export const PRODUCTOS = [
     material: "Acero blanco",
     precio: 10550,
     fotos: ["collar-sol-plateado"],
+    destacado: true,
   },
   {
     id: "set-sol-y-luna",
@@ -66,7 +87,8 @@ export const PRODUCTOS = [
     coleccion: "celestial",
     detalle: "Collar Sol Plateado y aros Sol y Luna colgantes",
     material: "Acero blanco",
-    precio: 17250,
+    precio: 18200,
+    precioAnterior: 20900,
     fotos: ["set-sol-y-luna"],
   },
   {
@@ -75,33 +97,19 @@ export const PRODUCTOS = [
     categoria: "anillos",
     nombre: "Anillos regulables",
     material: "Acero blanco y dorado",
-    precio: 8700,
+    precio: 9200,
     fotos: ["anillos-regulables-1", "anillos-regulables-2", "anillos-regulables-3"],
     variantes: ["Sol dorado", "Eslabones dorado", "Cierre OT plateado", "Nudo plateado"],
-    destacado: true,
-  },
-  {
-    id: "aros-aquamarina",
-    grupos: ["blanco"],
-    categoria: "aros",
-    nombre: "Aros Aquamarina",
-    detalle: "Macizos esmaltados",
-    material: "Acero blanco",
-    precio: 9500,
-    fotos: ["aros-aquamarina"],
-    destacado: true,
   },
   {
     id: "aros-magnolia",
     grupos: ["blanco"],
     categoria: "aros",
-    nombre: "Aros Flor Malva",
+    nombre: "Aros Flor Malva negra",
     detalle: "Macizos con perla",
     material: "Acero blanco",
     precio: 9500,
-    fotos: ["aros-magnolia-1", "aros-magnolia-2"],
-    variantes: ["Blanca", "Negra"],
-    destacado: true,
+    fotos: ["aros-magnolia-2"],
   },
   {
     id: "aros-oval",
@@ -138,7 +146,7 @@ export const PRODUCTOS = [
     categoria: "aros",
     nombre: "Argollas Elemental",
     material: "Acero blanco",
-    precio: 5550,
+    precio: 7200,
     fotos: ["argollas-elemental"],
   },
   {
@@ -148,7 +156,7 @@ export const PRODUCTOS = [
     nombre: "Anillos Strass",
     detalle: "Talla 18",
     material: "Acero blanco y strass",
-    precio: 6100,
+    precio: 6800,
     fotos: ["anillos-strass-1", "anillos-strass-2"],
     variantes: ["Corazones", "Solitario"],
   },
@@ -170,7 +178,7 @@ export const PRODUCTOS = [
     categoria: "aros",
     nombre: "Aros Drop",
     material: "Acero blanco",
-    precio: 7800,
+    precio: 7900,
     fotos: ["aros-drop"],
   },
   {
@@ -181,18 +189,18 @@ export const PRODUCTOS = [
     detalle: "Aros y collar",
     material: "Acero blanco",
     precio: 17500,
+    precioAnterior: 20100,
     fotos: ["set-drop"],
     destacado: true,
   },
   {
-    id: "cadenas-gold",
+    id: "cadena-gold-doble-bolitas",
     grupos: ["dorado"],
     categoria: "cadenas",
-    nombre: "Cadenas Gold",
-    detalle: "Con detalles en bolitas",
+    nombre: "Cadena Gold doble bolitas",
     material: "Acero dorado",
-    precio: 6600,
-    fotos: ["cadenas-gold"],
+    precio: 7200,
+    fotos: ["cadena-gold-doble-bolitas"],
   },
   {
     id: "pulseras-acero",
@@ -200,7 +208,7 @@ export const PRODUCTOS = [
     categoria: "pulseras",
     nombre: "Pulseras de acero",
     material: "Acero blanco",
-    precio: 6800,
+    precio: 7100,
     fotos: ["pulseras-acero"],
     variantes: ["Shine", "Cierre OT"],
   },
@@ -224,7 +232,7 @@ export const PRODUCTOS = [
     nombre: "Pulsera Essential",
     detalle: "Maciza",
     material: "Acero blanco",
-    precio: 6800,
+    precio: 7100,
     fotos: ["pulsera-essential"],
   },
   {
@@ -238,14 +246,15 @@ export const PRODUCTOS = [
     fotos: ["set-essential"],
   },
   {
-    id: "cadenas-eslabones-plana",
+    id: "cadena-plana-luxury-silver",
     grupos: ["blanco"],
     categoria: "cadenas",
-    nombre: "Cadenas Eslabones y Plana",
+    nombre: "Cadena plana Luxury Silver",
+    detalle: "Delgada",
     material: "Acero blanco",
     precio: 7400,
-    fotos: ["cadenas-eslabones-plana-1", "cadenas-eslabones-plana-2"],
-    variantes: ["Eslabones", "Plana"],
+    fotos: ["cadena-plana-luxury-silver-1", "cadena-plana-luxury-silver-2"],
+    destacado: 5,
   },
   {
     id: "collar-sol-naranja",
@@ -274,7 +283,8 @@ export const PRODUCTOS = [
     nombre: "Collar Perla Divina",
     detalle: "Corbatero",
     material: "Acero blanco",
-    precio: 11200,
+    precio: 14400,
+    precioAnterior: 16600,
     fotos: ["collar-perla-divina"],
     destacado: true,
   },
@@ -364,28 +374,17 @@ export const PRODUCTOS = [
     fotos: ["aros-sun-rose"],
   },
   {
-    id: "cadena-secret",
+    id: "collar-secret",
     grupos: ["bijou"],
-    categoria: "cadenas",
-    nombre: "Cadena Secret",
+    categoria: "collares",
+    nombre: "Collar Secret",
     detalle: "Con candado",
     material: "Bijou",
     bijou: true,
     precio: 8700,
-    fotos: ["cadena-secret-1", "cadena-secret-2"],
+    fotos: ["collar-secret-1", "collar-secret-2", "cadena-secret-1", "cadena-secret-2"],
   },
   /* ---------- Tanda 3 ---------- */
-  {
-    id: "set-silver",
-    grupos: ["bijou"],
-    categoria: "sets",
-    nombre: "Set Silver x3",
-    detalle: "Aros, collar multicapa y anillo",
-    material: "Bijou",
-    bijou: true,
-    precio: 18600,
-    fotos: ["set-silver-1", "set-silver-2", "set-silver-3"],
-  },
   {
     id: "anillo-sol-dorado",
     grupos: ["dorado"],
@@ -394,7 +393,7 @@ export const PRODUCTOS = [
     coleccion: "celestial",
     detalle: "Regulable",
     material: "Acero dorado",
-    precio: 8700,
+    precio: 9200,
     fotos: ["anillo-sol-dorado-1", "anillo-sol-dorado-2"],
     destacado: true,
   },
@@ -406,7 +405,7 @@ export const PRODUCTOS = [
     coleccion: "celestial",
     detalle: "Colgantes",
     material: "Acero blanco",
-    precio: 8200,
+    precio: 8600,
     fotos: ["aros-sol-plateado-1", "aros-sol-plateado-2"],
     destacado: true,
   },
@@ -422,22 +421,13 @@ export const PRODUCTOS = [
     fotos: ["flor-malva-negra-1", "flor-malva-negra-2"],
   },
   {
-    id: "pulsera-plana-gold",
-    grupos: ["dorado"],
-    categoria: "pulseras",
-    nombre: "Pulsera plana Gold",
-    material: "Acero dorado",
-    precio: 6800,
-    fotos: ["pulsera-plana-gold"],
-  },
-  {
     id: "anillo-silver",
     grupos: ["blanco"],
     categoria: "anillos",
     nombre: "Anillo Silver",
     detalle: "Regulable",
     material: "Acero blanco",
-    precio: 8700,
+    precio: 9200,
     fotos: ["anillo-silver-1", "anillo-silver-2"],
   },
   {
@@ -447,7 +437,7 @@ export const PRODUCTOS = [
     nombre: "Anillo Infinito Gold",
     detalle: "Regulable",
     material: "Acero dorado",
-    precio: 8700,
+    precio: 9200,
     fotos: ["anillo-infinito-gold-1", "anillo-infinito-gold-2"],
   },
   {
@@ -468,6 +458,154 @@ export const PRODUCTOS = [
     material: "Acero blanco",
     precio: 10600,
     fotos: ["set-bolitas"],
+  },
+  /* ---------- Tanda 5 ---------- */
+  {
+    id: "collar-aura",
+    grupos: ["blanco"],
+    categoria: "collares",
+    nombre: "Collar Aura",
+    detalle: "Eslabones con dije de perla",
+    material: "Acero blanco",
+    precio: 16100,
+    precioAnterior: 18500,
+    fotos: ["collar-aura", "collar-aura-demo"],
+    destacado: 1,
+  },
+  {
+    id: "anillo-asimetrico-black",
+    grupos: ["blanco"],
+    categoria: "anillos",
+    nombre: "Anillo Asimétrico Black",
+    material: "Acero blanco",
+    precio: 10400,
+    precioAnterior: 10800,
+    lanzamiento: true,
+    fotos: ["anillo-asimetrico-black"],
+    destacado: 3,
+  },
+  {
+    id: "anillo-infinity",
+    grupos: ["dorado"],
+    categoria: "anillos",
+    nombre: "Anillo Infinity",
+    material: "Acero dorado",
+    precio: 10400,
+    precioAnterior: 10800,
+    lanzamiento: true,
+    fotos: ["anillo-infinity"],
+    destacado: 4,
+  },
+  {
+    id: "collar-relicario",
+    grupos: ["bijou"],
+    categoria: "collares",
+    nombre: "Collar multi Relicario",
+    coleccion: "romantica",
+    detalle: "Multicapa con dije corazón",
+    material: "Bijou",
+    bijou: true,
+    precio: 14600,
+    precioAnterior: 16800,
+    fotos: ["collar-relicario-1", "collar-relicario-2"],
+    destacado: 2,
+  },
+  {
+    id: "set-coquette-gold",
+    grupos: ["bijou"],
+    categoria: "sets",
+    nombre: "Set Coquette Gold",
+    coleccion: "romantica",
+    detalle: "Aros y collar con moño",
+    material: "Bijou",
+    bijou: true,
+    precio: 13400,
+    precioAnterior: 15400,
+    fotos: ["set-coquette-gold"],
+  },
+  {
+    id: "aros-cherry-luxury",
+    grupos: ["bijou"],
+    categoria: "aros",
+    nombre: "Aros Cherry Luxury",
+    coleccion: "romantica",
+    material: "Bijou",
+    bijou: true,
+    precio: 10200,
+    precioAnterior: 11700,
+    fotos: ["aros-cherry-luxury-1", "aros-cherry-luxury-2"],
+  },
+  {
+    id: "aros-cherry-glam",
+    grupos: ["bijou"],
+    categoria: "aros",
+    nombre: "Aros Cherry Glam",
+    coleccion: "romantica",
+    material: "Bijou",
+    bijou: true,
+    precio: 6100,
+    fotos: ["aros-cherry-glam"],
+  },
+  {
+    id: "aros-petalos",
+    grupos: ["bijou"],
+    categoria: "aros",
+    nombre: "Aros Pétalos",
+    material: "Bijou",
+    bijou: true,
+    precio: 6100,
+    fotos: ["aros-petalos"],
+  },
+  {
+    id: "aros-chunky-gold",
+    grupos: ["bijou"],
+    categoria: "aros",
+    nombre: "Aros Chunky Gold",
+    material: "Bijou",
+    bijou: true,
+    precio: 6100,
+    fotos: ["aros-chunky-gold"],
+  },
+  {
+    id: "aros-chunky-margot",
+    grupos: ["bijou"],
+    categoria: "aros",
+    nombre: "Aros Chunky Margot",
+    material: "Bijou",
+    bijou: true,
+    precio: 6100,
+    fotos: ["aros-chunky-margot"],
+  },
+  {
+    id: "aros-clip-rose-gold",
+    grupos: ["bijou"],
+    categoria: "aros",
+    nombre: "Aros Clip Rose Gold",
+    material: "Bijou",
+    bijou: true,
+    precio: 8700,
+    fotos: ["aros-clip-rose-gold"],
+  },
+  {
+    id: "anillos-eclipse",
+    grupos: ["bijou"],
+    categoria: "anillos",
+    nombre: "Anillos Eclipse",
+    coleccion: "celestial",
+    material: "Bijou",
+    bijou: true,
+    precio: 5900,
+    fotos: ["anillos-eclipse"],
+  },
+  {
+    id: "pulseras-fantasy-gold",
+    grupos: ["bijou"],
+    categoria: "pulseras",
+    nombre: "Pulseras Fantasy Gold",
+    material: "Bijou",
+    bijou: true,
+    precio: 5000,
+    fotos: ["pulseras-fantasy-gold"],
   },
 ];
 

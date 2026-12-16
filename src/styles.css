@@ -425,6 +425,46 @@ p { margin-inline: auto; }
   .detalle h3 { font-size: 2.4rem; }
 }
 
+
+/* ===== Precios (anterior tachado) ===== */
+.precio { display: flex; flex-direction: column; align-items: center; line-height: 1.3; }
+.precio-anterior { font-weight: 400; font-size: .78em; opacity: .7; }
+.precio-aviso {
+  margin-top: .2rem; font-size: .66rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+.slide-precio .precio-anterior { color: var(--rosado); opacity: .85; }
+.slide-precio .precio-aviso { color: var(--blanco); }
+.tarjeta-precio .precio-anterior { color: var(--tinta-suave); }
+.detalle-precio .precio { align-items: inherit; }
+
+/* ===== Colecciones (inicio) ===== */
+.colecciones { padding: 3rem var(--margen) 1rem; max-width: var(--ancho); margin: 0 auto; }
+.colecciones-bajada { color: var(--tinta-suave); margin: .3rem auto 1.5rem; }
+.colecciones-grilla { display: grid; gap: 1.25rem; }
+.coleccion-tarjeta {
+  display: grid; text-decoration: none;
+  background: var(--blanco); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden;
+}
+.coleccion-tarjeta img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.coleccion-texto { display: grid; gap: .2rem; padding: 1.1rem 1rem 1.3rem; }
+.coleccion-nombre { font-family: var(--titulos); font-size: 1.7rem; color: var(--ciruela); line-height: 1.15; }
+.coleccion-frase { font-size: .85rem; color: var(--tinta-suave); }
+.coleccion-ver {
+  justify-self: center; margin-top: .6rem; font-size: .8rem; font-weight: 600; color: var(--ciruela);
+  letter-spacing: .04em; border-bottom: 1px solid var(--malva); padding-bottom: .1rem;
+}
+.coleccion-tarjeta:hover .coleccion-ver { border-bottom-color: var(--ciruela); }
+.coleccion-pagina-frase { color: var(--tinta-suave); margin: .4rem auto 2rem; }
+.coleccion-pagina-otra { margin-top: 2.5rem; }
+
+@media (min-width: 640px) {
+  .colecciones-grilla { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .colecciones { padding-top: 4.5rem; }
+  .coleccion-tarjeta img { aspect-ratio: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

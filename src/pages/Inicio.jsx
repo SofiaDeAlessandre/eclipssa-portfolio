@@ -1,5 +1,6 @@
 import Hero from "../components/Hero";
 import Destacados from "../components/Destacados";
+import Colecciones from "../components/Colecciones";
 import Contacto from "../components/Contacto";
 
 export default function Inicio({ onAbrir }) {
@@ -7,6 +8,7 @@ export default function Inicio({ onAbrir }) {
     <>
       <Hero onAbrir={onAbrir} />
       <Destacados onAbrir={onAbrir} />
+      <Colecciones />
       <Contacto />
     </>
   );

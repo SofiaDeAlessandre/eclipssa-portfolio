@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import Destello from "./Destello";
 import { PRODUCTOS } from "../data/productos";
-import { foto, srcSet, precioTexto } from "../utils/catalogo";
+import { foto, srcSet, destacadosOrdenados } from "../utils/catalogo";
+import Precio from "./Precio";
 
 export default function Destacados({ onAbrir }) {
   const pista = useRef(null);
-  const destacados = PRODUCTOS.filter((p) => p.destacado);
+  const destacados = destacadosOrdenados(PRODUCTOS);
 
   const mover = (dir) => {
     const el = pista.current;
@@ -34,7 +35,7 @@ export default function Destacados({ onAbrir }) {
               />
             </div>
             <span className="slide-nombre">{p.nombre}</span>
-            <span className="slide-precio">{precioTexto(p.precio)}</span>
+            <Precio p={p} className="slide-precio" />
           </button>
         ))}
       </div>

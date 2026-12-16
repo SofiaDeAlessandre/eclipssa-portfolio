@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { COLECCIONES } from "../data/productos";
-import { foto, srcSet, precioTexto, linkWhatsApp, mensajeProducto } from "../utils/catalogo";
+import { foto, srcSet, linkWhatsApp, mensajeProducto } from "../utils/catalogo";
+import Precio from "./Precio";
 import { evento } from "../utils/analytics";
 
 export default function Detalle({ producto: p, onCerrar }) {
@@ -76,7 +77,7 @@ export default function Detalle({ producto: p, onCerrar }) {
                 {p.bijou && p.material !== "Bijou" && " (bijou)"}
               </p>
             )}
-            <p className="detalle-precio">{precioTexto(p.precio)}</p>
+            <p className="detalle-precio"><Precio p={p} /></p>
 
             {p.variantes && (
               <fieldset className="variantes">

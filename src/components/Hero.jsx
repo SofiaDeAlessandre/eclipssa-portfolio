@@ -37,7 +37,7 @@ export default function Hero({ onAbrir }) {
 
       <div className="hero-texto">
         <h1 className="hero-logo"><Logo /></h1>
-        <p className="hero-lema">Accesorios para brillar como la Luna</p>
+        <p className="hero-lema">Accesorios para enamorarse</p>
         <Link className="boton" to="/catalogo/acero-blanco">Ver catálogo</Link>
       </div>
 
