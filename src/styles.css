@@ -549,3 +549,33 @@ p { margin-inline: auto; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Sets navideños ===== */
+.sets-banner { padding: 2.5rem var(--margen) .5rem; max-width: var(--ancho); margin: 0 auto; }
+.sets-tarjeta { display: block; max-width: 26rem; margin: 0 auto; border-radius: 16px; overflow: hidden; }
+.sets-tarjeta img { width: 100%; height: auto; }
+.sets-boton { margin-top: 1.25rem; }
+
+.sets-descripcion { max-width: 36rem; margin: .6rem auto 2rem; color: var(--tinta-suave); display: grid; gap: .5rem; }
+.sets-descripcion p:first-child { font-family: var(--titulos); font-style: italic; font-size: 1.35rem; color: var(--ciruela); }
+.sets-grilla { list-style: none; padding: 0; display: grid; gap: 1.25rem; max-width: 30rem; margin: 0 auto; }
+.sets-foto { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 14px; overflow: hidden; }
+.sets-foto img { width: 100%; height: auto; }
+.sets-consulta { margin-top: 2.5rem; }
+
+.sets-ampliada {
+  border: 0; padding: 0; background: transparent;
+  width: min(100%, 34rem); max-width: 100%; max-height: 100dvh;
+  margin: auto; overflow-y: auto; overscroll-behavior: contain;
+}
+.sets-ampliada::backdrop { background: rgba(63, 38, 51, .8); }
+.sets-ampliada-cuerpo { position: relative; display: grid; justify-items: center; gap: 1rem; padding: .75rem; }
+.sets-ampliada-cuerpo img { width: 100%; height: auto; border-radius: 12px; }
+
+@media (min-width: 640px) {
+  .sets-grilla { grid-template-columns: 1fr 1fr; max-width: 52rem; }
+}
+@media (min-width: 960px) {
+  .sets-banner { padding-top: 4rem; }
+  .sets-grilla { grid-template-columns: repeat(3, 1fr); max-width: var(--ancho); gap: 1.5rem; }
+}

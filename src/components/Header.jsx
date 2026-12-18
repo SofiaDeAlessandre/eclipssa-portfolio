@@ -56,6 +56,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
+          <NavLink to="/sets-navidenos">Sets navideños</NavLink>
           <NavLink to="/informacion">Información</NavLink>
           <NavLink to="/sobre-eclipssa">Sobre Eclipssa</NavLink>
         </nav>

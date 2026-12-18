@@ -8,6 +8,7 @@ import Inicio from "./pages/Inicio";
 import CatalogoPagina from "./pages/CatalogoPagina";
 import Informacion from "./components/Informacion";
 import Sobre from "./components/Sobre";
+import SetsNavidadPagina from "./pages/SetsNavidadPagina";
 import ColeccionPagina from "./pages/ColeccionPagina";
 import { verPagina } from "./utils/analytics";
 
@@ -15,6 +16,7 @@ const TITULOS = {
   "/": "Eclipssa | Accesorios para enamorarse",
   "/informacion": "Información | Eclipssa",
   "/sobre-eclipssa": "Sobre Eclipssa",
+  "/sets-navidenos": "Sets navideños | Eclipssa",
 };
 
 export default function App() {
@@ -37,6 +39,7 @@ export default function App() {
           <Route path="/catalogo" element={<Navigate to="/catalogo/acero-blanco" replace />} />
           <Route path="/catalogo/:grupo" element={<CatalogoPagina onAbrir={setAbierto} />} />
           <Route path="/coleccion/:coleccion" element={<ColeccionPagina onAbrir={setAbierto} />} />
+          <Route path="/sets-navidenos" element={<SetsNavidadPagina />} />
           <Route path="/informacion" element={<Informacion />} />
           <Route path="/sobre-eclipssa" element={<Sobre />} />
           <Route path="*" element={<Navigate to="/" replace />} />
