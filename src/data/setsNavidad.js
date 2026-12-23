@@ -2,8 +2,7 @@
 // "consulta: true" muestra el botón de WhatsApp al abrir la foto.
 export const SETS_NAVIDAD = [
   { foto: "set-navidad-01", nombre: "Sets navideños" },
-  { foto: "set-navidad-02", nombre: "Set Armonía Blanco", consulta: true },
-  { foto: "set-navidad-03", nombre: "Set Abundancia", consulta: true },
+  { foto: "set-abundancia", nombre: "Set Abundancia", consulta: true },
   { foto: "set-navidad-04", nombre: "Set Fantasy Silver", consulta: true },
   { foto: "set-navidad-05", nombre: "Set Fantasy Gold", consulta: true },
   { foto: "set-navidad-06", nombre: "Set Silver Luxury Blanco", consulta: true },
